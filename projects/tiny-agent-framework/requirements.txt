@@ -1,0 +1,2 @@
+# Core is standard library only.
+# Optional: anthropic (for the real AnthropicProvider; needs API credits).

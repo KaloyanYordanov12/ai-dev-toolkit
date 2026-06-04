@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>tiny-agent demo - agent trace</title><style>
+:root{--bg:#0e1014;--panel:#171a21;--line:#2a2f3a;--text:#dfe3ec;--mut:#8b93a4;
+--blue:#5cb6ff;--green:#3ec98a;--amber:#ffb454;--red:#ff6b6b;--violet:#c79bff;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);
+font-family:'JetBrains Mono',Consolas,monospace;font-size:13px;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:24px}
+h1{font-size:18px;margin:0 0 2px}.task{color:var(--mut);margin:0 0 18px}
+.cards{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+padding:10px 14px;min-width:110px}.card .k{color:var(--mut);font-size:11px}
+.card .v{font-size:18px;font-weight:700;margin-top:2px}
+.tl{position:relative;border-left:2px solid var(--line);margin-left:8px;padding-left:0}
+.ev{position:relative;margin:0 0 10px 0;padding:0 0 0 22px}
+.ev::before{content:'';position:absolute;left:-7px;top:6px;width:10px;height:10px;
+border-radius:50%;background:var(--mut);border:2px solid var(--bg)}
+.ev.tool_call::before{background:var(--blue)}.ev.tool_result::before{background:var(--green)}
+.ev.error::before{background:var(--red)}.ev.llm_message::before{background:var(--violet)}
+.ev.state::before{background:var(--amber)}.ev.run_start::before,.ev.run_end::before{background:#fff}
+.row{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.ev.error .row{border-color:var(--red)}
+.t{color:var(--mut);font-size:11px;float:right}
+.lbl{font-weight:700}.lbl .tag{font-size:10px;padding:1px 6px;border-radius:4px;
+margin-right:7px;background:#222733;color:var(--mut)}
+.ev.tool_call .tag{color:var(--blue)}.ev.tool_result .tag{color:var(--green)}
+.ev.error .tag{color:var(--red)}.ev.llm_message .tag{color:var(--violet)}
+.ev.state .tag{color:var(--amber)}
+details{margin-top:6px}summary{cursor:pointer;color:var(--mut)}
+pre{background:#0b0d11;border:1px solid var(--line);border-radius:6px;padding:8px;
+overflow:auto;margin:6px 0 0;white-space:pre-wrap;word-break:break-word;color:#cdd3df}
+.meta{color:var(--mut);font-size:11px;margin-left:8px}
+.ok{color:var(--green)}.bad{color:var(--red)}
+</style></head>
+<body><div class="wrap">
+<h1>tiny-agent <span class="meta">trace</span></h1>
+<p class="task">What is 12.5% of 880, and how many words are in note.txt?</p>
+<div class="cards"><div class="card"><div class="k">duration</div><div class="v">4.5s</div></div><div class="card"><div class="k">messages</div><div class="v">1</div></div><div class="card"><div class="k">tool calls</div><div class="v">3</div></div><div class="card"><div class="k">in tokens</div><div class="v">0</div></div><div class="card"><div class="k">out tokens</div><div class="v">0</div></div><div class="card"><div class="k">cost</div><div class="v">$0.0000</div></div><div class="card"><div class="k">errors</div><div class="v">1</div></div><div class="card"><div class="k">status</div><div class="v">ok</div></div></div>
+<div class="tl"><div class="ev run_start"><div class="row"><span class="t">+0.0s</span><div class="lbl"><span class="tag">run start</span>tiny-agent</div><div class="meta">task: What is 12.5% of 880, and how many words are in note.txt?</div></div></div><div class="ev tool_call"><div class="row"><span class="t">+0.5s</span><div class="lbl"><span class="tag">tool call</span>calculator<span class="meta">#c1</span></div><details><summary>args</summary><pre>{
+  &quot;expression&quot;: &quot;880 *% 12.5&quot;
+}</pre></details></div></div><div class="ev error"><div class="row"><span class="t">+1.0s</span><div class="lbl"><span class="tag">error</span>SyntaxError: invalid syntax (&lt;unknown&gt;, line 1)</div><div class="meta">at calculator</div></div></div><div class="ev tool_result"><div class="row"><span class="t">+1.5s</span><div class="lbl"><span class="tag">tool result</span>result #c1 <span class="bad">FAILED</span></div><details><summary>output</summary><pre>SyntaxError: invalid syntax (&lt;unknown&gt;, line 1)</pre></details></div></div><div class="ev tool_call"><div class="row"><span class="t">+2.0s</span><div class="lbl"><span class="tag">tool call</span>calculator<span class="meta">#c2</span></div><details><summary>args</summary><pre>{
+  &quot;expression&quot;: &quot;880 * 12.5 / 100&quot;
+}</pre></details></div></div><div class="ev tool_result"><div class="row"><span class="t">+2.5s</span><div class="lbl"><span class="tag">tool result</span>result #c2 <span class="ok">ok</span></div><details><summary>output</summary><pre>110.0</pre></details></div></div><div class="ev tool_call"><div class="row"><span class="t">+3.0s</span><div class="lbl"><span class="tag">tool call</span>word_count<span class="meta">#c3</span></div><details><summary>args</summary><pre>{
+  &quot;path&quot;: &quot;note.txt&quot;
+}</pre></details></div></div><div class="ev tool_result"><div class="row"><span class="t">+3.5s</span><div class="lbl"><span class="tag">tool result</span>result #c3 <span class="ok">ok</span></div><details><summary>output</summary><pre>9</pre></details></div></div><div class="ev llm_message"><div class="row"><span class="t">+4.0s</span><div class="lbl"><span class="tag">llm message</span>assistant</div><pre>12.5% of 880 is 110.0, and note.txt has 9 words. (Recovered from one calculator error along the way.)</pre></div></div><div class="ev run_end"><div class="row"><span class="t">+4.5s</span><div class="lbl"><span class="tag">run end</span>status: <span class="ok">ok</span></div><pre>12.5% of 880 is 110.0, and note.txt has 9 words. (Recovered from one calculator error along the way.)</pre></div></div></div>
+</div></body></html>

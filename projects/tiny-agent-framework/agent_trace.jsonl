@@ -1,0 +1,10 @@
+{"type": "run_start", "agent": "tiny-agent", "task": "What is 12.5% of 880, and how many words are in note.txt?", "ts": 1000.5}
+{"type": "tool_call", "tool": "calculator", "id": "c1", "args": {"expression": "880 *% 12.5"}, "ts": 1001.0}
+{"type": "error", "message": "SyntaxError: invalid syntax (<unknown>, line 1)", "where": "calculator", "ts": 1001.5}
+{"type": "tool_result", "id": "c1", "ok": false, "output": "SyntaxError: invalid syntax (<unknown>, line 1)", "ts": 1002.0}
+{"type": "tool_call", "tool": "calculator", "id": "c2", "args": {"expression": "880 * 12.5 / 100"}, "ts": 1002.5}
+{"type": "tool_result", "id": "c2", "ok": true, "output": "110.0", "ts": 1003.0}
+{"type": "tool_call", "tool": "word_count", "id": "c3", "args": {"path": "note.txt"}, "ts": 1003.5}
+{"type": "tool_result", "id": "c3", "ok": true, "output": "9", "ts": 1004.0}
+{"type": "llm_message", "role": "assistant", "content": "12.5% of 880 is 110.0, and note.txt has 9 words. (Recovered from one calculator error along the way.)", "ts": 1004.5}
+{"type": "run_end", "status": "ok", "final": "12.5% of 880 is 110.0, and note.txt has 9 words. (Recovered from one calculator error along the way.)", "ts": 1005.0}
