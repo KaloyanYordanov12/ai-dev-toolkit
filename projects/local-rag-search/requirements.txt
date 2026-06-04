@@ -1,0 +1,2 @@
+# Core (BM25 retrieval) is standard library only.
+# Optional: scikit-learn (for --method tfidf); anthropic (for --provider anthropic).
