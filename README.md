@@ -23,6 +23,7 @@ See `LOG.md` for the full story (what was built, what was skipped and why) and
 | [tiny-agent-framework](projects/tiny-agent-framework/) | A small, clean ReAct agent loop with a tool registry and mock + Anthropic providers. |
 | [prompt-linter](projects/prompt-linter/) | Static analyzer that scores prompt templates and flags common issues. |
 | [llm-output-validator](projects/llm-output-validator/) | Repair almost-JSON LLM output (fences, trailing commas, single quotes, truncation) and validate it against a schema. |
+| [jsonl-dataset-toolkit](projects/jsonl-dataset-toolkit/) | Inspect, validate, dedup, and deterministically split JSONL eval/fine-tune datasets. |
 
 Each project folder has its own README with how-to-run and what-it-demonstrates.
 

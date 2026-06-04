@@ -54,10 +54,11 @@ see ideas/ for the screen).
 | 5 | tiny-agent-framework | BUILT | A clean ReAct agent loop: tool registry, pluggable providers (deterministic ScriptedProvider offline + Anthropic drop-in), think/act/observe loop with tool dispatch, error recovery, step cap, structured trace. Emits the SAME trace schema as project 2, so they compose (verified: agent run rendered to HTML timeline). 6 pytest cases pass. Run: `python agent.py --trace-out run.jsonl`. |
 | 6 | prompt-linter | BUILT | Static analyzer/scorer for prompt templates: flags leftover placeholders, unbalanced braces, injection phrases, missing output format, secrets/PII, filler, vague instructions; 0-100 score, line numbers, CI exit code. 9 pytest cases pass; demo lints clean (100) vs messy (18) prompts. Run: `python lint.py examples/*.txt`. |
 | 7 | llm-output-validator | BUILT | Repairs almost-JSON LLM output (```json fences, prose, trailing commas, single quotes, Python literals, comments, truncation) via a safe string state machine, then validates/coerces against a JSON-Schema subset. 12 pytest cases pass; demo repairs a messy response. Run: `cat resp.txt \| python validator.py --schema s.json`. |
+| 8 | jsonl-dataset-toolkit | BUILT | Inspect/validate/dedup/split JSONL datasets for LLM eval and fine-tune: stats (count, field coverage, type distribution, duplicates, text/token lengths), well-formedness + required-field validation, dedup (full or by key), and a deterministic leakage-free train/test split. 6 pytest cases pass; demo verified. Run: `python jsonltool.py stats data.jsonl --text-field prompt`. |
 
 ## Run summary
 
-7 projects built, each self-contained, tested, README'd, and committed; zero left
+8 projects built, each self-contained, tested, README'd, and committed; zero left
 waiting on Kolio. The whole stack runs and self-verifies with no paid API access
 (the central constraint found at start: the Anthropic key has no credit). Where an
 LLM adds value (RAG synthesis, the agent brain) it sits behind a pluggable provider
@@ -67,10 +68,10 @@ blocked and everything is verifiable now.
 Range covered: a dev tool (repo-context-packer), an observability/visual piece
 (agent-trace-visualizer), a data/cost tool (llm-cost-estimator), a RAG retriever
 (local-rag-search), an agent framework (tiny-agent-framework), a prompt dev tool
-(prompt-linter), and a reliability/parsing tool (llm-output-validator). Two compose:
+(prompt-linter), a reliability/parsing tool (llm-output-validator), and a data-engineering tool (jsonl-dataset-toolkit). Two compose:
 tiny-agent-framework emits traces that agent-trace-visualizer renders.
 
-Automated tests across the stack: 4 + 4 + 6 + 6 + 6 + 9 + 12 = 47, all passing.
+Automated tests across the stack: 4 + 4 + 6 + 6 + 6 + 9 + 12 + 6 = 53, all passing.
 
 Dropped mid-build: none. The red-flag screen kept LLM-dependent-only and
 account/infra/hardware ideas out from the start (see ideas/DROPPED-candidates.md),
