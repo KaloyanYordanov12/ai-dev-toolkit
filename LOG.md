@@ -47,4 +47,5 @@ see ideas/ for the screen).
 
 | # | Project | Status | What it does |
 |---|---------|--------|--------------|
-| 1 | repo-context-packer | building | - |
+| 1 | repo-context-packer | BUILT | Packs a repo into one LLM-ready context file: gitignore-aware walk, binary skip, importance ranking, token-budget truncation, Markdown tree + contents. 4 pytest cases pass; smoke-run on a real repo (14 files, 36.7k tokens under a 40k budget). Run: `python packer.py <repo> -o ctx.md -b 60000`. |
+| 2 | agent-trace-visualizer | building | - |
