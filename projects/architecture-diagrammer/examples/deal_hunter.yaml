@@ -1,0 +1,18 @@
+title: Deal Hunter pipeline
+nodes:
+  - {id: reddit, label: "Reddit feed", type: input}
+  - {id: scan, label: "Scan posts", type: agent}
+  - {id: qualify, label: "Qualify lead", type: agent}
+  - {id: research, label: "Author research", type: agent}
+  - {id: llm, label: "Claude", type: llm}
+  - {id: write, label: "Draft outreach", type: agent}
+  - {id: db, label: "Leads DB", type: data}
+  - {id: notify, label: "Notify (Discord)", type: output}
+edges:
+  - [reddit, scan]
+  - [scan, qualify]
+  - [qualify, research]
+  - [research, llm]
+  - [llm, write]
+  - [qualify, db]
+  - [write, notify]
