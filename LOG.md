@@ -1,0 +1,50 @@
+# AUTOBUILD LOG
+
+An autonomous run: research useful, solo-buildable AI projects, then build,
+verify, README, and commit them one at a time. No human in the loop.
+
+## Environment (probed at start, governs everything)
+
+- OS Windows; Python 3.13 (agentcentral venv, reused as runner) and 3.14 system.
+- git, node v22, npm available. Network works (PyPI reachable, pip installs OK).
+- Libraries already available: anthropic, fastapi, uvicorn, numpy, scikit-learn,
+  networkx, rich, jinja2, Pillow, pytest, requests, httpx, transformers,
+  sentence-transformers, chromadb.
+- **HARD CONSTRAINT: no usable live LLM inference.** The Anthropic API key is
+  present but returns "credit balance is too low" on every call, and there is no
+  local model (no ollama). Topping up credits needs Kolio (money/account), which
+  trips RULE 1. So I cannot build anything whose verification depends on real LLM
+  output.
+
+### Consequence / strategy
+- Favor genuinely useful tools that run and self-verify 100% locally (no LLM at
+  runtime): dev tools, data tools, retrieval, observability, analysis, visual.
+- For agent/LLM-architecture pieces (which show off the real skill), build a
+  deterministic **mock provider** so the whole system is runnable and verifiable
+  by me offline, plus a real **Anthropic adapter** that is a drop-in the moment
+  credits exist. The deliverable (architecture, orchestration, parsing, UI) is
+  fully built and verified; only live inference is gated, and that needs no
+  wiring from Kolio beyond adding credit.
+- Self-verify every project objectively (tests, deterministic runs, screenshots).
+
+## Idea pool (screened against the NEEDS-KOLIO red flags)
+
+See `ideas/` for one spec per idea. Greenlit, ranked best-first:
+
+1. repo-context-packer  - pack a code repo into one LLM-ready context file. PASS.
+2. agent-trace-visualizer - render an agent run log (JSONL) to an interactive HTML timeline. PASS.
+3. llm-cost-estimator - token + dollar + context-window estimator across model price tables. PASS.
+4. local-rag-search - offline TF-IDF/BM25 retrieval over a doc folder (+ pluggable synth). PASS.
+5. tiny-agent-framework - clean ReAct agent loop, tool registry, mock + Anthropic providers. PASS.
+6. prompt-linter - static analyzer/scorer for prompt templates. PASS.
+
+Dropped before building: none yet (LLM-dependent-only ideas were never greenlit;
+see ideas/ for the screen).
+
+## Progress
+
+(Updated after each project.)
+
+| # | Project | Status | What it does |
+|---|---------|--------|--------------|
+| 1 | repo-context-packer | building | - |
